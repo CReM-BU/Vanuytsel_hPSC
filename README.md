@@ -1,3 +1,104 @@
+<!-- ===================================================================== -->
+<!-- PREPEND this block ABOVE the existing README content.                 -->
+<!-- Do NOT replace that file. The current README is a ~23 KB lab notebook -->
+<!-- (genome reference, design, process, per-Rmd purpose blocks, output    -->
+<!-- plot listings) and it is the only record of how this analysis ran.    -->
+<!-- Keep all of it below this header; delete the old standalone "# GEO"   -->
+<!-- section at the bottom, since it is covered in section 2 here.         -->
+<!-- ===================================================================== -->
+
+# Vanuytsel_hPSC
+
+Analysis code for:
+
+> **Multi-modal profiling of human fetal liver hematopoietic stem cells reveals the molecular signature of engraftment**
+> Vanuytsel K, et al.
+> *Nature Communications* 2022;13:1103
+> DOI: [10.1038/s41467-022-28616-x](https://doi.org/10.1038/s41467-022-28616-x) · PMID: [35232959](https://pubmed.ncbi.nlm.nih.gov/35232959/) · PMCID: [PMC8888592](https://pmc.ncbi.nlm.nih.gov/articles/PMC8888592/)
+
+---
+
+## 1. CReM Project ID(s)
+
+| CReM Project ID | Dataset | Contact |
+|---|---|---|
+| `19_06_24_kim_citeseq` | CITE-seq (RNA + ADT), fetal liver HSC | Kim Vanuytsel |
+
+## 2. Data availability
+
+| Data | Repository | Accession |
+|---|---|---|
+| CITE-seq (RNA + ADT) | NCBI GEO | [GSE160251](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE160251) |
+
+No data files are stored in this repository.
+
+## 3. Interactive exploration
+
+<!-- TODO: the README below mentions an interactive dataset platform and a flow
+     cytometry repository. Add those links here so they are visible at the top. -->
+
+## 4. Figure-to-code map
+
+| Figure | Script | Produces |
+|---|---|---|
+| Fig 3A, S3A | `figure3A_S3A_ADT_cd34p_umap_png.R` | CD34+ ADT UMAPs |
+| Fig 3B | `figure3B.R` | <!-- TODO --> |
+| Fig 5A | `figure5A_umap_overlay.R` | UMAP overlay |
+| Fig 5B | `figure5B_venn.R` | Venn diagram |
+| Fig S3B | `figureS3B_ADT_gpi80_umap_png.R` | GPI-80 ADT UMAP |
+| Fig S5A | `figureS5A_ADT_pseudogate.R` | ADT pseudo-gating |
+
+Upstream processing:
+
+| Script | Purpose |
+|---|---|
+| `parameters.sh` | Run parameters |
+| `cs.10x.Rmd` | 10x processing |
+| `cs.10x.merge.sctransform.2samples.after.final.filt_CCregressed.Rmd` | Merge, SCTransform, cell-cycle regression |
+| `ADT_background_removal_all_samples.R`, `ADT_background_removal_CD34.R`, `ADT_background_removal_gpi80.R` | ADT background correction |
+| `cs.velocyto.R` | RNA velocity |
+| `gpi80_addmodulescore.R` | GPI-80 module scoring |
+| `deg_classical_Sumide_EPCR.R` | Differential expression vs. the Sumide signature, EPCR |
+
+<!-- Note: the script names listed in the notebook below do not all match the
+     files actually in this repo (UMAP.combined.updated.plots.Rmd,
+     ISSCR_updated_plots.Rmd, progenitors.from.all.Rmd, violin_and_barplots.Rmd,
+     monocle3.combined.Rmd are referenced but not present). Worth reconciling. -->
+
+## 5. Environment
+
+<!-- TODO: R version and key package versions used for the published analysis.
+     The notebook below records cluster paths but not package versions. -->
+
+## 6. How to reproduce
+
+```bash
+git clone https://github.com/CReM-BU/Vanuytsel_hPSC.git
+cd Vanuytsel_hPSC
+# download GSE160251 into data/
+```
+
+The `## Process` section in the notebook below gives the upstream order:
+mkfastq mRNAs → mkfastq ADTs → count mRNAs → cat ADT FASTQ lanes →
+CITE-seq-count ADTs → multimodal analysis. Note that it refers to absolute
+`/restricted/projectnb/...` paths on the BU cluster, which will not resolve
+elsewhere.
+
+## 7. Contact
+
+- Analysis: Kim Vanuytsel
+- Bioinformatics Core: https://crem-bu.shinyapps.io/CReM-BioinformaticsCore/
+
+## 8. How to cite
+
+Cite the paper above.
+
+---
+
+> **Below: original analysis notebook**, kept as the record of how this analysis
+> was actually run.
+
+---
 
 # 19_06_24_kim_citeseq
 

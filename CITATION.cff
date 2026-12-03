@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper in preferred-citation."
+title: "Vanuytsel_hPSC: analysis code for multi-modal profiling of human fetal liver hematopoietic stem cells"
+abstract: "Analysis code accompanying Vanuytsel et al., Nature Communications 2022. CITE-seq (RNA + ADT) with CD34, GPI-80 and EPCR, plus RNA velocity. Data: GEO GSE160251. CReM Project ID 19_06_24_kim_citeseq."
+type: software
+license: MIT
+repository-code: "https://github.com/CReM-BU/Vanuytsel_hPSC"
+url: "https://crem.bu.edu/"
+keywords:
+  - single-cell
+  - cite-seq
+  - hematopoietic-stem-cells
+  - fetal-liver
+  - rna-velocity
+  - reproducible-research
+authors:
+  - family-names: "Vanuytsel"
+    given-names: "Kim"
+    affiliation: "Center for Regenerative Medicine, Boston University"
+
+preferred-citation:
+  type: article
+  title: "Multi-modal profiling of human fetal liver hematopoietic stem cells reveals the molecular signature of engraftment"
+  journal: "Nature Communications"
+  year: 2022
+  volume: "13"
+  start: "1103"
+  doi: "10.1038/s41467-022-28616-x"
+  authors:
+    - family-names: "Vanuytsel"
+      given-names: "Kim"
